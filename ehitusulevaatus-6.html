@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ehitusliku Ülevaatuse Protokoll</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f0e8;
+    --rule: #d4c9b0;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --muted: #7a7060;
+    --white: #ffffff;
+    --card: #fffdf8;
+    --success: #27ae60;
+    --warn: #e67e22;
+    --danger: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--ink);
+    color: var(--white);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+  .topbar-title span { color: var(--accent2); }
+  .topbar-meta { font-size: 12px; color: #aaa; text-align: right; }
+
+  /* ===== STEPS ===== */
+  .steps {
+    display: flex;
+    border-bottom: 2px solid var(--rule);
+    background: var(--card);
+  }
+  .step {
+    flex: 1;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    cursor: default;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .step.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .step.done { color: var(--success); }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .num {
+    background: var(--accent);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* ===== INPUTS ===== */
+  label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 5px; margin-top: 14px; }
+  label:first-child { margin-top: 0; }
+  input[type="text"], input[type="date"], textarea, select {
+    width: 100%;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { min-height: 80px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-primary:hover { background: #333; }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-accent:hover { background: #a93226; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-success:hover { background: #229954; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--rule); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-danger { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); font-size: 12px; padding: 6px 12px; }
+  .btn-danger:hover { background: var(--danger); color: white; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-lg { padding: 14px 32px; font-size: 15px; }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+  /* ===== PROBLEM FORM ===== */
+  .prob-form {
+    background: #fff8f5;
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .prob-form-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .severity-btns { display: flex; gap: 8px; margin-top: 6px; }
+  .sev-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: 1.5px solid var(--rule);
+    background: white;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .sev-btn.selected-low { background: #d5f5e3; border-color: #27ae60; color: #1a7a42; }
+  .sev-btn.selected-med { background: #fef9e7; border-color: #e67e22; color: #b05e10; }
+  .sev-btn.selected-high { background: #fdf0ee; border-color: #c0392b; color: #922b21; }
+  .sev-btn:not([class*="selected"]):hover { border-color: #999; }
+
+  /* ===== PHOTO STRIP ===== */
+  .photo-area {
+    border: 2px dashed var(--rule);
+    border-radius: 4px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    background: white;
+  }
+  .photo-area:hover { border-color: var(--accent); }
+  .photo-area input { display: none; }
+  .photo-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .photo-thumb {
+    position: relative;
+    width: 80px; height: 80px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-thumb .del-photo {
+    position: absolute; top: 2px; right: 2px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+
+  /* ===== PROBLEM LIST ===== */
+  .problems-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .prob-item {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--muted);
+    border-radius: 3px;
+    padding: 14px 16px;
+  }
+  .prob-item.sev-low { border-left-color: var(--success); }
+  .prob-item.sev-med { border-left-color: var(--accent2); }
+  .prob-item.sev-high { border-left-color: var(--accent); }
+  .prob-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .prob-item-left { flex: 1; }
+  .prob-num { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .prob-desc { font-size: 14px; margin-top: 3px; line-height: 1.5; }
+  .prob-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .sev-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .sev-badge.low { background: #d5f5e3; color: #1a7a42; }
+  .sev-badge.med { background: #fef9e7; color: #b05e10; }
+  .sev-badge.high { background: #fdf0ee; color: #922b21; }
+  .prob-photos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .prob-photos img { width: 60px; height: 60px; object-fit: cover; border-radius: 2px; border: 1px solid var(--rule); }
+
+  /* ===== SECTIONS in step 2 ===== */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: white;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    margin-top: 20px;
+  }
+  .section-header h3 { font-size: 15px; font-family: 'DM Serif Display', serif; }
+  .section-header span { font-size: 12px; color: #aaa; }
+
+  /* ===== SUMMARY ===== */
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label { font-size: 13px; color: var(--muted); }
+  .summary-val { font-size: 14px; font-weight: 600; }
+  .stat-boxes { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 16px 0; }
+  .stat-box { background: white; border: 1px solid var(--rule); border-radius: 3px; padding: 14px; text-align: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 32px; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-box.high .stat-num { color: var(--accent); }
+  .stat-box.med .stat-num { color: var(--accent2); }
+  .stat-box.low .stat-num { color: var(--success); }
+
+  /* ===== PAGE TABS ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== PROTOCOL OUTPUT ===== */
+  #protocol-output {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .proto-header {
+    background: var(--ink);
+    color: white;
+    padding: 32px 40px 24px;
+  }
+  .proto-org { font-size: 12px; color: #aaa; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .proto-title { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 4px; }
+  .proto-subtitle { color: #ccc; font-size: 14px; }
+  .proto-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 20px; border-top: 1px solid #333; }
+  .proto-meta-item { padding: 10px 0; border-bottom: 1px solid #333; }
+  .proto-meta-item:nth-child(odd) { padding-right: 20px; border-right: 1px solid #333; }
+  .proto-meta-item:nth-child(even) { padding-left: 20px; }
+  .proto-meta-key { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 0.08em; }
+  .proto-meta-val { font-size: 13px; color: white; margin-top: 2px; }
+
+  .proto-body { padding: 32px 40px; }
+  .proto-section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .proto-section-title span { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--muted); font-weight: 400; }
+
+  .proto-finding {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed var(--rule);
+    page-break-inside: avoid;
+  }
+  .proto-finding:last-child { border-bottom: none; }
+  .proto-finding-num {
+    display: inline-block;
+    background: var(--ink);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+  }
+  .proto-finding-num.high { background: var(--accent); }
+  .proto-finding-num.med { background: var(--accent2); }
+  .proto-finding-num.low { background: var(--success); }
+  .proto-finding-loc { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .proto-finding-desc { font-size: 14px; line-height: 1.6; }
+  .proto-finding-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .proto-finding-photos img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid var(--rule);
+  }
+  .photo-caption {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 3px;
+  }
+
+  .proto-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .proto-summary-table th {
+    background: var(--ink);
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .proto-summary-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .proto-summary-table tr:nth-child(even) td { background: #f9f6ef; }
+
+  .proto-sign-area {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .sign-block { border-top: 1px solid var(--ink); padding-top: 8px; }
+  .sign-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .sign-name { font-size: 13px; font-weight: 600; margin-top: 2px; }
+
+  .proto-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .proto-stat {
+    background: var(--card);
+    padding: 14px;
+    text-align: center;
+  }
+  .proto-stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; }
+  .proto-stat-num.high { color: var(--accent); }
+  .proto-stat-num.med { color: var(--accent2); }
+  .proto-stat-num.low { color: var(--success); }
+  .proto-stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+  .no-problems { padding: 20px; text-align: center; color: var(--muted); font-size: 14px; font-style: italic; }
+
+  @media (max-width: 480px) {
+    .row2, .row3 { grid-template-columns: 1fr; }
+    .proto-meta-grid { grid-template-columns: 1fr; }
+    .proto-meta-item:nth-child(odd) { border-right: none; }
+    .proto-meta-item:nth-child(even) { padding-left: 0; }
+    .proto-sign-area { grid-template-columns: 1fr; }
+    .proto-body { padding: 20px; }
+    .proto-header { padding: 20px; }
+    .stat-boxes { grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">Ehitus<span>Protokoll</span></div>
+  <div class="topbar-meta" id="topbar-info">–</div>
+</div>
+
+<div class="steps">
+  <div class="step active" id="step1-tab">1. Objekt</div>
+  <div class="step" id="step2-tab">2. Ülevaatus</div>
+  <div class="step" id="step3-tab">3. Kokkuvõte</div>
+  <div class="step" id="step4-tab">4. Protokoll</div>
+</div>
+
+<!-- ===== PAGE 1: OBJEKT ===== -->
+<div class="page active" id="page1">
+<div class="container">
+  <div class="card">
+    <div class="card-title"><div class="num">1</div>Objekti andmed</div>
+    <label>Objekti nimi / aadress</label>
+    <input type="text" id="obj-nimi" placeholder="nt Tamme tee 5, Tallinn">
+    <div class="row2">
+      <div>
+        <label>Ehitise tüüp</label>
+        <select id="obj-tyyp">
+          <option>Elumaja</option>
+          <option>Kortermaja</option>
+          <option>Ärihoone</option>
+          <option>Tootmishoone</option>
+          <option>Ladu</option>
+          <option>Garaaž</option>
+          <option>Muu</option>
+        </select>
+      </div>
+      <div>
+        <label>Ehitusaasta / periood</label>
+        <input type="text" id="obj-aasta" placeholder="nt 1978">
+      </div>
+    </div>
+    <label>Katastritunnus</label>
+    <input type="text" id="obj-katastr" placeholder="nt 12345:678:9012">
+    <label>Täiendavad märkused objekti kohta</label>
+    <textarea id="obj-info" placeholder="Täiendav kirjeldus..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div>Ülevaatuse andmed</div>
+    <div class="row2">
+      <div>
+        <label>Ülevaatuse kuupäev</label>
+        <input type="date" id="uv-kuup">
+      </div>
+      <div>
+        <label>Protokolli nr</label>
+        <input type="text" id="uv-nr" placeholder="nt ÜP-2024-001">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label>Ülevaataja nimi</label>
+        <input type="text" id="uv-nimi" placeholder="Eesnimi Perekonnanimi">
+      </div>
+      <div>
+        <label>Ülevaataja kvalifikatsioon</label>
+        <input type="text" id="uv-kvalif" placeholder="nt Ehitusinsener">
+      </div>
+    </div>
+    <label>Klient / tellija</label>
+    <input type="text" id="uv-klient" placeholder="Kliendi nimi või ettevõte">
+    <label>Kaasas viibijad</label>
+    <input type="text" id="uv-kaasas" placeholder="nt Kinnisvaraomanik, Ehitusjärelevalve...">
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-lg" onclick="goToPage2()">Alusta ülevaatust →</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== PAGE 2: ÜLEVAATUS ===== -->
+<div class="page" id="page2">
+<div class="container">
+
+  <div class="card" id="new-prob-card">
+    <div class="card-title"><div class="num">+</div>Lisa uus probleem</div>
+
+    <div class="prob-form">
+      <div class="prob-form-title">📍 Probleemi kirjeldus</div>
+
+      <div class="row2">
+        <div>
+          <label>Asukoht / ruum</label>
+          <input type="text" id="p-asukoht" placeholder="nt Köök, II korrus">
+        </div>
+        <div>
+          <label>Konstruktsioon</label>
+          <select id="p-konstr">
+            <option value="">– vali –</option>
+            <option>Välissein</option>
+            <option>Sisesein</option>
+            <option>Vahelagi</option>
+            <option>Põrand</option>
+            <option>Katus / katusekate</option>
+            <option>Alus / vundament</option>
+            <option>Aken</option>
+            <option>Uks</option>
+            <option>Trepikoda</option>
+            <option>Tehnosüsteem</option>
+            <option>Fassaad</option>
+            <option>Muu</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Probleemi kirjeldus</label>
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <textarea id="p-kirj" placeholder="Kirjelda täpselt, mida nägid... (kasuta mikrofoni nuput)" style="flex:1"></textarea>
+        <button type="button" id="mic-btn" onclick="toggleSpeech()" title="Dikteeri" style="width:48px;height:48px;flex-shrink:0;border-radius:50%;border:2px solid var(--rule);background:white;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:0">🎤</button>
+      </div>
+      <div id="mic-status" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:16px"></div>
+
+      <label>Tõsidus</label>
+      <div class="severity-btns">
+        <div class="sev-btn" onclick="setSev(&apos;low&apos;)" id="sev-low">🟢 Väike</div>
+        <div class="sev-btn" onclick="setSev(&apos;med&apos;)" id="sev-med">🟡 Keskmine</div>
+        <div class="sev-btn" onclick="setSev(&apos;high&apos;)" id="sev-high">🔴 Suur</div>
+      </div>
+
+      <label>Fotod</label>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button type="button" class="btn btn-outline" style="flex:1;justify-content:center;padding:14px 8px;font-size:13px" onclick="document.getElementById(&apos;photo-camera&apos;).click()">📷 Pildista</button>
+        <button type="button" class="btn btn-outline" style="flex:1;justify-content:center;padding:14px 8px;font-size:13px" onclick="document.getElementById(&apos;photo-gallery&apos;).click()">🖼 Galerii</button>
+      </div>
+      <input type="file" id="photo-camera" accept="image/*" capture="environment" style="display:none" onchange="handlePhotos(event)">
+      <input type="file" id="photo-gallery" accept="image/*" multiple style="display:none" onchange="handlePhotos(event)">
+      <div class="photo-strip" id="photo-strip"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-accent" onclick="addProblem()">✓ Lisa probleem</button>
+      <button class="btn btn-outline" onclick="clearProbForm()">✕ Tühista</button>
+    </div>
+  </div>
+
+  <div id="problems-container">
+    <!-- problems rendered here -->
+  </div>
+
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-success btn-lg" onclick="goToPage3()">Ülevaatus lõpetatud →</button>
+    <button class="btn btn-outline" onclick="goToPage(1)">← Tagasi</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== PAGE 3: KOKKUVÕTE ===== -->
+<div class="page" id="page3">
+<div class="container">
+  <div class="card">
+    <div class="card-title"><div class="num">3</div>Ülevaatuse kokkuvõte</div>
+
+    <div class="stat-boxes">
+      <div class="stat-box high"><div class="stat-num" id="sum-high">0</div><div class="stat-label">Suured</div></div>
+      <div class="stat-box med"><div class="stat-num" id="sum-med">0</div><div class="stat-label">Keskmised</div></div>
+      <div class="stat-box low"><div class="stat-num" id="sum-low">0</div><div class="stat-label">Väikesed</div></div>
+    </div>
+
+    <div id="summary-list"></div>
+
+    <label style="margin-top:20px">Üldine seisukorra hinnang</label>
+    <select id="sum-hinnang">
+      <option>Hea – üksikud väiksemad puudused</option>
+      <option>Rahuldav – mõned keskmised puudused, kuid hoone on kasutuskõlblik</option>
+      <option>Nõrk – olulised puudused vajavad kiiret tegutsemist</option>
+      <option>Halb – kriitilised vead, hoone kasutamine on piiratud</option>
+    </select>
+
+    <label>Soovitused / järelmeetmed</label>
+    <textarea id="sum-soov" placeholder="Kirjuta üldised soovitused, prioriteedid ja järelmeetmed..."></textarea>
+
+    <label>Järgmise ülevaatuse tähtaeg (valikuline)</label>
+    <input type="date" id="sum-jar">
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-accent btn-lg" onclick="generateProtocol()">Koosta protokoll →</button>
+    <button class="btn btn-outline" onclick="goToPage(2)">← Tagasi</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== PAGE 4: PROTOKOLL ===== -->
+<div class="page" id="page4">
+<div class="container">
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="window.print()">🖨 Prindi / Salvesta PDF</button>
+    <button class="btn btn-outline" onclick="goToPage(3)">← Tagasi</button>
+    <button class="btn btn-outline btn-sm" onclick="startNew()">+ Uus ülevaatus</button>
+  </div>
+  <div id="protocol-output"></div>
+</div>
+</div>
+
+<script>
+// ===== STATE =====
+let state = {
+  obj: {},
+  problems: [],
+  currentPhotos: [],
+  currentSev: 'med',
+  photoCounter: 1
+};
+
+// ===== INIT =====
+document.getElementById('uv-kuup').value = new Date().toISOString().split('T')[0];
+document.getElementById('uv-nr').value = 'ÜP-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*900)+100);
+setSev('med');
+
+// ===== NAVIGATION =====
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach((p,i) => p.classList.toggle('active', i===n-1));
+  document.querySelectorAll('.step').forEach((s,i) => {
+    s.classList.remove('active','done');
+    if (i===n-1) s.classList.add('active');
+    if (i<n-1) s.classList.add('done');
+  });
+  window.scrollTo(0,0);
+}
+
+function goToPage2() {
+  saveObjData();
+  renderProblems();
+  goToPage(2);
+}
+
+function goToPage3() {
+  renderSummary();
+  goToPage(3);
+}
+
+// ===== OBJECT DATA =====
+function saveObjData() {
+  state.obj = {
+    nimi: v('obj-nimi'),
+    tyyp: v('obj-tyyp'),
+    aasta: v('obj-aasta'),
+    katastr: v('obj-katastr'),
+    info: v('obj-info'),
+    uvKuup: v('uv-kuup'),
+    uvNr: v('uv-nr'),
+    uvNimi: v('uv-nimi'),
+    uvKvalif: v('uv-kvalif'),
+    uvKlient: v('uv-klient'),
+    uvKaasas: v('uv-kaasas'),
+  };
+  const d = state.obj.uvKuup ? new Date(state.obj.uvKuup).toLocaleDateString('et-EE') : '';
+  document.getElementById('topbar-info').textContent = (state.obj.nimi || 'Objekt') + (d ? ' · ' + d : '');
+}
+
+function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+// ===== SEVERITY =====
+function setSev(sev) {
+  state.currentSev = sev;
+  ['low','med','high'].forEach(s => {
+    const el = document.getElementById('sev-'+s);
+    el.className = 'sev-btn';
+    if (s===sev) el.classList.add('selected-'+s);
+  });
+}
+
+// ===== PHOTOS =====
+function handlePhotos(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(f => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      state.currentPhotos.push({ src: ev.target.result, id: Date.now()+Math.random() });
+      renderPhotoStrip();
+    };
+    reader.readAsDataURL(f);
+  });
+  e.target.value = '';
+}
+
+function renderPhotoStrip() {
+  const strip = document.getElementById('photo-strip');
+  strip.innerHTML = state.currentPhotos.map((p,i) => `
+    <div class="photo-thumb">
+      <img src="${p.src}" alt="foto">
+      <button class="del-photo" onclick="removePhoto(${i})">✕</button>
+    </div>`).join('');
+}
+
+function removePhoto(i) {
+  state.currentPhotos.splice(i,1);
+  renderPhotoStrip();
+}
+
+// ===== ADD PROBLEM =====
+function addProblem() {
+  const asukoht = v('p-asukoht');
+  const kirj = v('p-kirj');
+  if (!kirj) { alert('Palun kirjuta probleemi kirjeldus.'); return; }
+
+  const prob = {
+    id: Date.now(),
+    num: state.problems.length + 1,
+    asukoht: asukoht,
+    konstr: v('p-konstr'),
+    kirj: kirj,
+    sev: state.currentSev,
+    photos: [...state.currentPhotos],
+    photoNums: state.currentPhotos.map(() => state.photoCounter++)
+  };
+  state.problems.push(prob);
+  clearProbForm();
+  renderProblems();
+}
+
+function clearProbForm() {
+  document.getElementById('p-asukoht').value = '';
+  document.getElementById('p-konstr').value = '';
+  document.getElementById('p-kirj').value = '';
+  state.currentPhotos = [];
+  renderPhotoStrip();
+  setSev('med');
+}
+
+// ===== RENDER PROBLEMS =====
+function renderProblems() {
+  const c = document.getElementById('problems-container');
+  if (state.problems.length === 0) {
+    c.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-style:italic;padding:32px">Ühtegi probleemi pole veel lisatud.</div>`;
+    return;
+  }
+
+  c.innerHTML = `<div style="padding:0 0 8px;font-size:13px;color:var(--muted);font-weight:600">
+    ${state.problems.length} probleemi kirjeldatud
+  </div>` + state.problems.map((p,i) => `
+    <div class="prob-item sev-${p.sev}">
+      <div class="prob-item-top">
+        <div class="prob-item-left">
+          <div class="prob-num">Probleem #${p.num} ${p.konstr ? '· ' + p.konstr : ''}</div>
+          <div class="prob-desc">${esc(p.kirj)}</div>
+          ${p.asukoht ? `<div class="prob-loc">📍 ${esc(p.asukoht)}</div>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+          <span class="sev-badge ${p.sev}">${sevLabel(p.sev)}</span>
+          <button class="btn btn-danger" onclick="removeProblem(${i})">✕ Kustuta</button>
+        </div>
+      </div>
+      ${p.photos.length ? `<div class="prob-photos">${p.photos.map(ph => `<img src="${ph.src}" alt="foto">`).join('')}</div>` : ''}
+    </div>`).join('');
+}
+
+function removeProblem(i) {
+  if (!confirm('Kustuta see probleem?')) return;
+  state.problems.splice(i,1);
+  state.problems.forEach((p,j) => p.num = j+1);
+  renderProblems();
+}
+
+// ===== SUMMARY =====
+function renderSummary() {
+  const counts = { high:0, med:0, low:0 };
+  state.problems.forEach(p => counts[p.sev]++);
+  document.getElementById('sum-high').textContent = counts.high;
+  document.getElementById('sum-med').textContent = counts.med;
+  document.getElementById('sum-low').textContent = counts.low;
+
+  const list = document.getElementById('summary-list');
+  if (!state.problems.length) { list.innerHTML = '<div class="no-problems">Probleeme pole lisatud.</div>'; return; }
+
+  const sevOrder = { high:0, med:1, low:2 };
+  const sorted = [...state.problems].sort((a,b) => sevOrder[a.sev]-sevOrder[b.sev]);
+
+  list.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px">
+    <thead><tr style="background:var(--ink);color:white">
+      <th style="padding:8px;text-align:left">Nr</th>
+      <th style="padding:8px;text-align:left">Asukoht</th>
+      <th style="padding:8px;text-align:left">Kirjeldus</th>
+      <th style="padding:8px;text-align:left">Tõsidus</th>
+    </tr></thead><tbody>
+    ${sorted.map(p => `<tr style="border-bottom:1px solid var(--rule)">
+      <td style="padding:7px 8px">#${p.num}</td>
+      <td style="padding:7px 8px">${esc(p.asukoht||'–')}</td>
+      <td style="padding:7px 8px">${esc(p.kirj.substring(0,80)+(p.kirj.length>80?'...':''))}</td>
+      <td style="padding:7px 8px"><span class="sev-badge ${p.sev}">${sevLabel(p.sev)}</span></td>
+    </tr>`).join('')}
+    </tbody></table>`;
+}
+
+// ===== GENERATE PROTOCOL =====
+function generateProtocol() {
+  saveObjData();
+  const s = state;
+  const o = s.obj;
+
+  const fmt = d => { if(!d) return '–'; const dt=new Date(d); return dt.toLocaleDateString('et-EE',{day:'2-digit',month:'2-digit',year:'numeric'}); };
+  const sevOrder = { high:0, med:1, low:2 };
+  const sorted = [...s.problems].sort((a,b) => sevOrder[a.sev]-sevOrder[b.sev]);
+  const counts = { high:0, med:0, low:0 };
+  s.problems.forEach(p => counts[p.sev]++);
+
+  let photoGlobal = 1;
+  const sevEt = { high:'SUUR', med:'KESKMINE', low:'VÄIKE' };
+
+  const findingsHTML = sorted.length ? sorted.map(p => {
+    const photosHTML = p.photos.length ? `<div class="proto-finding-photos">
+      ${p.photos.map(ph => {
+        const n = photoGlobal++;
+        return `<div><img src="${ph.src}" alt="Foto ${n}"><div class="photo-caption">Foto ${n} — ${esc(p.asukoht||p.konstr||'objektil')}</div></div>`;
+      }).join('')}
+    </div>` : '';
+    return `<div class="proto-finding">
+      <div><span class="proto-finding-num ${p.sev}">PROBLEEM #${p.num} · ${sevEt[p.sev]}</span></div>
+      <div class="proto-finding-loc">📍 ${esc(p.asukoht||'–')}${p.konstr?' · '+esc(p.konstr):''}</div>
+      <div class="proto-finding-desc">${esc(p.kirj)}</div>
+      ${photosHTML}
+    </div>`;
+  }).join('') : '<div class="no-problems">Ülevaatuse käigus puudusi ei tuvastatud.</div>';
+
+  const tableRows = sorted.map(p => `<tr>
+    <td>#${p.num}</td>
+    <td>${esc(p.asukoht||'–')}</td>
+    <td>${esc(p.konstr||'–')}</td>
+    <td>${esc(p.kirj)}</td>
+    <td><span class="sev-badge ${p.sev}">${sevLabel(p.sev)}</span></td>
+  </tr>`).join('');
+
+  const html = `
+  <div class="proto-header">
+    <div class="proto-org">${esc(o.uvKvalif||'Ehitusliku ülevaatuse protokoll')}</div>
+    <div class="proto-title">Ehitusliku ülevaatuse protokoll</div>
+    <div class="proto-subtitle">${esc(o.nimi||'–')}</div>
+    <div class="proto-meta-grid">
+      <div class="proto-meta-item"><div class="proto-meta-key">Protokolli nr</div><div class="proto-meta-val">${esc(o.uvNr||'–')}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Kuupäev</div><div class="proto-meta-val">${fmt(o.uvKuup)}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Ülevaataja</div><div class="proto-meta-val">${esc(o.uvNimi||'–')}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Tellija</div><div class="proto-meta-val">${esc(o.uvKlient||'–')}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Ehitise tüüp</div><div class="proto-meta-val">${esc(o.tyyp||'–')}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Ehitusaasta</div><div class="proto-meta-val">${esc(o.aasta||'–')}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Katastritunnus</div><div class="proto-meta-val">${esc(o.katastr||'–')}</div></div>
+      <div class="proto-meta-item"><div class="proto-meta-key">Kaasas viibijad</div><div class="proto-meta-val">${esc(o.uvKaasas||'–')}</div></div>
+    </div>
+  </div>
+
+  <div class="proto-body">
+
+    <div class="proto-stats-row">
+      <div class="proto-stat"><div class="proto-stat-num high">${counts.high}</div><div class="proto-stat-label">🔴 Suured puudused</div></div>
+      <div class="proto-stat"><div class="proto-stat-num med">${counts.med}</div><div class="proto-stat-label">🟡 Keskmised puudused</div></div>
+      <div class="proto-stat"><div class="proto-stat-num low">${counts.low}</div><div class="proto-stat-label">🟢 Väikesed puudused</div></div>
+    </div>
+
+    ${o.info ? `<div style="margin-bottom:24px;padding:14px;background:#f9f6ef;border-left:3px solid var(--rule);font-size:13px;line-height:1.6"><strong>Objekti kohta:</strong> ${esc(o.info)}</div>` : ''}
+
+    <div class="proto-section-title">Tuvastatud puudused <span>${s.problems.length} puudust</span></div>
+    ${findingsHTML}
+
+    ${s.problems.length ? `
+    <div class="proto-section-title" style="margin-top:32px">Koondtabel <span>kõik puudused</span></div>
+    <table class="proto-summary-table">
+      <thead><tr>
+        <th>Nr</th><th>Asukoht</th><th>Konstruktsioon</th><th>Kirjeldus</th><th>Tõsidus</th>
+      </tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>` : ''}
+
+    <div class="proto-section-title" style="margin-top:32px">Hinnang ja järeldused</div>
+    <div style="font-size:14px;line-height:1.7;margin-bottom:12px">
+      <strong>Üldine seisukorra hinnang:</strong> ${esc(v('sum-hinnang'))}
+    </div>
+    ${v('sum-soov') ? `<div style="font-size:14px;line-height:1.7"><strong>Soovitused:</strong> ${esc(v('sum-soov'))}</div>` : ''}
+    ${v('sum-jar') ? `<div style="font-size:13px;color:var(--muted);margin-top:8px">Järgmine ülevaatus: <strong>${fmt(v('sum-jar'))}</strong></div>` : ''}
+
+    <div class="proto-sign-area">
+      <div class="sign-block">
+        <div class="sign-label">Ülevaataja</div>
+        <div class="sign-name">${esc(o.uvNimi||'_________________________')}</div>
+        <div style="font-size:12px;color:var(--muted)">${esc(o.uvKvalif||'')}</div>
+        <div style="margin-top:28px;font-size:11px;color:#bbb">Allkiri ja kuupäev</div>
+      </div>
+      <div class="sign-block">
+        <div class="sign-label">Tellija esindaja</div>
+        <div class="sign-name">${esc(o.uvKlient||'_________________________')}</div>
+        <div style="font-size:12px;color:var(--muted)">&nbsp;</div>
+        <div style="margin-top:28px;font-size:11px;color:#bbb">Allkiri ja kuupäev</div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--rule);font-size:11px;color:#bbb;text-align:center">
+      Koostatud: ${new Date().toLocaleDateString('et-EE')} · EhitusProtokoll rakendus
+    </div>
+  </div>`;
+
+  document.getElementById('protocol-output').innerHTML = html;
+  goToPage(4);
+}
+
+// ===== SPEECH RECOGNITION =====
+let recognition = null;
+let isListening = false;
+
+function toggleSpeech() {
+  const btn = document.getElementById('mic-btn');
+  const status = document.getElementById('mic-status');
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    status.textContent = '⚠️ Brauser ei toeta kõnetuvastust – kasuta Chrome';
+    status.style.color = 'var(--accent)';
+    return;
+  }
+
+  if (isListening) {
+    recognition.stop();
+    return;
+  }
+
+  // Inject pulse animation once
+  if (!document.getElementById('pulse-style')) {
+    const s = document.createElement('style');
+    s.id = 'pulse-style';
+    s.textContent = '@keyframes micpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(192,57,43,0.5)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(192,57,43,0)}}';
+    document.head.appendChild(s);
+  }
+
+  recognition = new SpeechRec();
+  recognition.lang = 'et-EE';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+
+  const textarea = document.getElementById('p-kirj');
+  let baseText = textarea.value;
+
+  recognition.onstart = () => {
+    isListening = true;
+    btn.textContent = '⏹';
+    btn.style.cssText = 'width:48px;height:48px;flex-shrink:0;border-radius:50%;border:2.5px solid #c0392b;background:#c0392b;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:micpulse 1.2s infinite;color:white;margin-top:0';
+    status.style.color = '#c0392b';
+    status.style.fontWeight = '600';
+    status.textContent = '🔴 Salvestan... räägi kohe';
+  };
+
+  recognition.onresult = (e) => {
+    let interim = '';
+    let confirmed = baseText;
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) {
+        confirmed += (confirmed ? ' ' : '') + t;
+        baseText = confirmed;
+      } else {
+        interim = t;
+      }
+    }
+    textarea.value = confirmed + (interim ? ' ' + interim : '');
+    status.textContent = interim ? '🎙 ' + interim : '🔴 Salvestan...';
+  };
+
+  recognition.onerror = (e) => {
+    const msgs = {
+      'not-allowed': '⚠️ Mikrofoni luba puudub – luba Chrome seadetes',
+      'no-speech':   '⚠️ Kõnet ei tuvastatud – proovi uuesti',
+      'network':     '⚠️ Võrgu viga – kontrolli internetiühendust',
+      'audio-capture': '⚠️ Mikrofoni ei leitud'
+    };
+    status.textContent = msgs[e.error] || ('⚠️ Viga: ' + e.error);
+    status.style.color = 'var(--accent)';
+    stopSpeech();
+  };
+
+  recognition.onend = () => { stopSpeech(); };
+  recognition.start();
+}
+
+function stopSpeech() {
+  isListening = false;
+  const btn = document.getElementById('mic-btn');
+  const status = document.getElementById('mic-status');
+  if (btn) {
+    btn.textContent = '🎤';
+    btn.style.cssText = 'width:48px;height:48px;flex-shrink:0;border-radius:50%;border:2px solid #d4c9b0;background:white;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:0';
+  }
+  if (status) {
+    status.style.color = 'var(--success)';
+    status.style.fontWeight = '400';
+    status.textContent = '✓ Salvestatud';
+    setTimeout(() => {
+      if (document.getElementById('mic-status')) {
+        document.getElementById('mic-status').textContent = '';
+      }
+    }, 2500);
+  }
+}
+
+// ===== HELPERS =====
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function sevLabel(s) { return {low:'Väike',med:'Keskmine',high:'Suur'}[s]||s; }
+function startNew() { if (confirm('Alustada uut ülevaatust? Kõik andmed kustutatakse.')) { state={obj:{},problems:[],currentPhotos:[],currentSev:'med',photoCounter:1}; setSev('med'); goToPage(1); } }
+
+// Print styles
+const ps = document.createElement('style');
+ps.textContent = `@media print {
+  .topbar,.steps,.btn,.btn-row{display:none!important}
+  .page{display:block!important}
+  #page1,#page2,#page3{display:none!important}
+  #page4{display:block!important}
+  body{background:white}
+  .container{padding:0}
+  .proto-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .proto-finding{page-break-inside:avoid}
+}`;
+document.head.appendChild(ps);
+</script>
+</body>
+</html>
